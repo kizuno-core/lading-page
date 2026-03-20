@@ -11,6 +11,10 @@ proxy:
   ssl: true
   host: kizuno.com.br
   app_port: 3002
+  healthcheck:
+    path: /
+    interval: 3
+    timeout: 10
 
 builder:
   arch: amd64
