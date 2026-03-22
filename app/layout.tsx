@@ -24,6 +24,11 @@ export const metadata: Metadata = {
       'Taxas competitivas, painel intuitivo e rede social entre participantes.',
     type: 'website',
   },
+  icons: {
+    icon: '/icon.png',
+    apple: '/apple-icon.png',
+    shortcut: '/favicon.ico',
+  },
 }
 
 export default function RootLayout({
