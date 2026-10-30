@@ -9,3 +9,9 @@ export const TERMS_URL = `${WEB_APP_URL}/terms-of-service`
 export const FAQ_URL = `${WEB_APP_URL}/faq`
 export const CONTACT_URL = `${WEB_APP_URL}/contact`
 export const INSTAGRAM_URL = 'https://www.instagram.com/kizunooficial'
+export const INSTAGRAM_DIRECT_URL = 'https://ig.me/m/kizunooficial'
+
+// Link para fora do site abre em outra aba; o resto navega na mesma.
+export function externalLinkProps(href: string) {
+  return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}
+}

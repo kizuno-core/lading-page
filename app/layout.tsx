@@ -14,9 +14,9 @@ const archivo = Archivo({
   weight: ['400', '500', '600', '700'],
 })
 
-const title = 'Kizuno: eventos e ingressos com os amigos'
+const title = 'Kizuno: o seu público é seu'
 const description =
-  'Encontre eventos perto de você, garanta seus ingressos e guarde tudo em um só lugar. Entre com QR e veja quais amigos vão.'
+  'Para quem organiza festa em Pelotas: quem compra com você vira a sua comunidade. Ingresso, bar pelo app e promoter num lugar só.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kizuno.com.br'),

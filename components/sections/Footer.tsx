@@ -1,7 +1,9 @@
 import {
   APP_STORE_URL,
   CONTACT_URL,
+  externalLinkProps,
   FAQ_URL,
+  INSTAGRAM_DIRECT_URL,
   INSTAGRAM_URL,
   ORGANIZER_SIGNUP_URL,
   PLAY_STORE_URL,
@@ -10,13 +12,15 @@ import {
 } from '@/lib/links'
 
 const appLinks = [
+  { label: 'Para quem vai à festa', href: '/app' },
   { label: 'App Store', href: APP_STORE_URL },
   { label: 'Google Play', href: PLAY_STORE_URL },
   { label: 'Perguntas frequentes', href: FAQ_URL },
 ]
 
 const companyLinks = [
-  { label: 'Para produtores', href: ORGANIZER_SIGNUP_URL },
+  { label: 'Criar conta de produtor', href: ORGANIZER_SIGNUP_URL },
+  { label: 'Chamar no direct', href: INSTAGRAM_DIRECT_URL },
   { label: 'Contato', href: CONTACT_URL },
 ]
 
@@ -29,8 +33,7 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
           <li key={link.label}>
             <a
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...externalLinkProps(link.href)}
               className="text-sm text-gray-600 transition-colors hover:text-gold"
             >
               {link.label}
@@ -51,7 +54,7 @@ export function Footer() {
             <p className="font-[family-name:var(--font-archivo-black)] text-xl tracking-tight text-white">
               KIZUNO
             </p>
-            <p className="mt-2 text-sm text-gray-500">Eventos e ingressos com os amigos. Feito em Pelotas/RS.</p>
+            <p className="mt-2 text-sm text-gray-500">O laço entre quem faz a festa e quem vai. Feito em Pelotas/RS.</p>
             <a
               href={INSTAGRAM_URL}
               aria-label="Instagram"

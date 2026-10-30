@@ -1,20 +1,35 @@
+import type { Metadata } from 'next'
 import { Navbar } from '@/components/sections/Navbar'
-import { Hero } from '@/components/sections/Hero'
-import { Screens } from '@/components/sections/Screens'
-import { HowItWorks } from '@/components/sections/HowItWorks'
-import { ForOrganizers } from '@/components/sections/ForOrganizers'
-import { Download } from '@/components/sections/Download'
 import { Footer } from '@/components/sections/Footer'
+import { OrganizerHero } from '@/components/organizer/OrganizerHero'
+import { Pain } from '@/components/organizer/Pain'
+import { NightVideo } from '@/components/organizer/NightVideo'
+import { Features } from '@/components/organizer/Features'
+import { ExampleResult } from '@/components/organizer/ExampleResult'
+import { GetStarted } from '@/components/organizer/GetStarted'
+import { INSTAGRAM_DIRECT_URL } from '@/lib/links'
 
-export default function Home() {
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { url: '/' },
+}
+
+export default function OrganizerPage() {
   return (
     <main>
-      <Navbar />
-      <Hero />
-      <Screens />
-      <HowItWorks />
-      <ForOrganizers />
-      <Download />
+      <Navbar
+        links={[
+          { label: 'Como funciona', href: '#como-funciona' },
+          { label: 'Vai curtir a festa?', href: '/app' },
+        ]}
+        action={{ label: 'Chamar no direct', href: INSTAGRAM_DIRECT_URL }}
+      />
+      <OrganizerHero />
+      <Pain />
+      <NightVideo />
+      <Features />
+      <ExampleResult />
+      <GetStarted />
       <Footer />
     </main>
   )
