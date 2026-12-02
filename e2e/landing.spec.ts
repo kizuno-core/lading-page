@@ -115,6 +115,12 @@ test.describe('cookie consent', () => {
   })
 })
 
+test('keeps window.clarity free for the Clarity snippet', async ({ page }) => {
+  // Um elemento com id="clarity" vira window.clarity e quebra o Clarity.
+  await page.goto(ORGANIZER_PAGE)
+  await expect(page.locator('#clarity, #gtag, #dataLayer')).toHaveCount(0)
+})
+
 test.describe('consumer page', () => {
   test('presents the consumer app with store download links', async ({ page }) => {
     await page.goto(CONSUMER_PAGE)
