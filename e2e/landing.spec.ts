@@ -64,6 +64,18 @@ test.describe('organizer page', () => {
     await expect(main).toContainText('Sem mensalidade')
   })
 
+  test('opens a panel screenshot full size and closes it with Escape', async ({ page }) => {
+    const section = page.locator('#como-funciona')
+    const zoom = section.getByRole('button', { name: /^Ampliar:/ })
+    await expect(zoom).toHaveCount(4)
+
+    await zoom.first().click()
+    const dialog = page.locator('dialog[open]')
+    await expect(dialog).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toHaveCount(0)
+  })
+
   test('serves every video with a poster', async ({ page, request }) => {
     const videos = page.locator('video')
     await expect(videos).toHaveCount(2)
@@ -139,7 +151,8 @@ for (const path of [ORGANIZER_PAGE, CONSUMER_PAGE]) {
     })
 
     test('loads every image', async ({ page }) => {
-      const images = page.locator('img')
+      // As imagens da ampliação ficam num <dialog> fechado até o toque: só as visíveis contam.
+      const images = page.locator('img:visible')
       const count = await images.count()
 
       for (let index = 0; index < count; index++) {
