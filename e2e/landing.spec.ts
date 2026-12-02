@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test'
 import {
   APP_STORE_URL,
   FAQ_URL,
-  INSTAGRAM_DIRECT_URL,
   ORGANIZER_SIGNUP_URL,
   PLAY_STORE_URL,
   PRIVACY_URL,
+  SALES_WHATSAPP_URL,
   TERMS_URL,
 } from '../lib/links'
 
@@ -17,37 +17,51 @@ test.describe('organizer page', () => {
     await page.goto(ORGANIZER_PAGE)
   })
 
-  test('talks to the organizer about owning their audience', async ({ page }) => {
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('O seu público é seu')
+  test('tells the venue owner what they get, in the first screen', async ({ page }) => {
+    const hero = page.locator('section').first()
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Venda mais na mesma noite')
+    await expect(hero).toContainText('Para pub, bar e casa com evento')
+    await expect(hero).toContainText('você só paga quando vende')
+    await expect(hero.getByRole('link', { name: 'Quero ver na minha casa' })).toBeInViewport()
   })
 
-  test('sends the organizer to the Instagram direct and to the panel signup', async ({ page }) => {
-    for (const section of ['section:first-of-type', '#comecar']) {
-      const container = page.locator(section)
-      await expect(container.getByRole('link', { name: 'Chamar no direct' })).toHaveAttribute('href', INSTAGRAM_DIRECT_URL)
-      await expect(container.getByRole('link', { name: 'Criar conta de produtor' })).toHaveAttribute(
-        'href',
-        ORGANIZER_SIGNUP_URL,
-      )
-    }
+  test('has a single call to action, pointing to the demo form', async ({ page }) => {
+    await expect(page.locator('section').first().getByRole('link')).toHaveCount(1)
+    await expect(page.getByRole('link', { name: 'Quero ver na minha casa' })).toHaveAttribute('href', '#contato')
+    await expect(page.locator('main').getByRole('link', { name: 'Criar conta de produtor' })).toHaveCount(1)
+    await expect(page.locator('footer').getByRole('link', { name: 'Criar conta de produtor' })).toHaveAttribute(
+      'href',
+      ORGANIZER_SIGNUP_URL,
+    )
   })
 
-  // A taxa sai na conversa, não na página: decisão de produto para o organizador.
-  test('leaves the fee out of the page', async ({ page }) => {
-    await expect(page.locator('main')).not.toContainText('%')
+  test('opens the sales WhatsApp with the venue in the message', async ({ page }) => {
+    await page.route('https://wa.me/**', (route) => route.fulfill({ status: 200, body: 'ok' }))
+    const form = page.locator('#contato form')
+    await form.getByLabel('Seu nome').fill('Rafa')
+    await form.getByLabel('Nome da casa').fill('Bar do Porto')
+    await form.getByLabel('Cidade').fill('Caxias do Sul')
+    await form.getByRole('button', { name: 'Chamar no WhatsApp' }).click()
+
+    await page.waitForURL(/wa\.me/)
+    const url = new URL(page.url())
+    expect(`${url.origin}${url.pathname}`).toBe(SALES_WHATSAPP_URL)
+    expect(url.searchParams.get('text')).toBe(
+      'Oi, Luísa! Sou Rafa, da Bar do Porto, em Caxias do Sul. Quero ver como o Kizuno funciona na minha casa.',
+    )
   })
 
-  test('labels the extra revenue as an example', async ({ page }) => {
-    await expect(page.locator('#resultado')).toContainText('exemplo')
+  test('asks for the name and the venue before opening WhatsApp', async ({ page }) => {
+    await page.locator('#contato').getByRole('button', { name: 'Chamar no WhatsApp' }).click()
+    await expect(page).toHaveURL(new RegExp(`${ORGANIZER_PAGE}$`))
   })
 
-  test('adds the example gains up to the headline', async ({ page }) => {
-    const toNumber = (text: string) => Number(text.replace(/\D/g, ''))
-    const gains = await page.getByTestId('example-gain').allTextContents()
-    const total = await page.getByTestId('example-total').textContent()
-
-    expect(gains).toHaveLength(3)
-    expect(gains.map(toNumber).reduce((sum, value) => sum + value, 0)).toBe(toNumber(total!))
+  // A taxa sai na conversa, não na página: decisão de produto para o dono da casa.
+  test('leaves the fee and projected numbers out of the page', async ({ page }) => {
+    const main = page.locator('main')
+    await expect(main).not.toContainText('%')
+    await expect(main).not.toContainText('R$')
+    await expect(main).toContainText('Sem mensalidade')
   })
 
   test('serves every video with a poster', async ({ page, request }) => {
@@ -68,6 +82,24 @@ test.describe('organizer page', () => {
       'href',
       CONSUMER_PAGE,
     )
+  })
+})
+
+test.describe('cookie consent', () => {
+  test('loads no measurement script until the visitor accepts', async ({ page }) => {
+    const tracked: string[] = []
+    page.on('request', (request) => {
+      if (/clarity\.ms|googletagmanager|google-analytics/.test(request.url())) tracked.push(request.url())
+    })
+    await page.goto(ORGANIZER_PAGE)
+    const banner = page.getByRole('dialog', { name: 'Aviso de cookies' })
+    await expect(banner).toBeVisible()
+    await banner.getByRole('button', { name: 'Só essenciais' }).click()
+    await expect(banner).toBeHidden()
+
+    await page.reload()
+    await expect(page.getByRole('dialog', { name: 'Aviso de cookies' })).toHaveCount(0)
+    expect(tracked).toEqual([])
   })
 })
 

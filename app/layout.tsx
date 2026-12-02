@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Archivo_Black, Archivo } from 'next/font/google'
 import './globals.css'
+import { Analytics } from '@/components/analytics/Analytics'
 
 const archivoBlack = Archivo_Black({
   variable: '--font-archivo-black',
@@ -14,9 +15,9 @@ const archivo = Archivo({
   weight: ['400', '500', '600', '700'],
 })
 
-const title = 'Kizuno: o seu público é seu'
+const title = 'Kizuno: venda mais na mesma noite'
 const description =
-  'Para quem organiza festa em Pelotas: quem compra com você vira a sua comunidade. Ingresso, bar pelo app e promoter num lugar só.'
+  'Para pub, bar e casa com evento: o bar vende sem fila, a porta anda sem lista e quem veio volta na próxima. Sem mensalidade, você só paga quando vende.'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://kizuno.com.br'),
@@ -43,7 +44,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR" className={`${archivoBlack.variable} ${archivo.variable} h-full antialiased`} style={{ colorScheme: 'dark' }}>
-      <body className="min-h-full font-[family-name:var(--font-archivo)]">{children}</body>
+      <body className="min-h-full font-[family-name:var(--font-archivo)]">
+        {children}
+        <Analytics />
+      </body>
     </html>
   )
 }

@@ -7,6 +7,7 @@ import {
   INSTAGRAM_URL,
   ORGANIZER_SIGNUP_URL,
   PLAY_STORE_URL,
+  SALES_WHATSAPP_URL,
   PRIVACY_URL,
   TERMS_URL,
 } from '@/lib/links'
@@ -19,8 +20,9 @@ const appLinks = [
 ]
 
 const companyLinks = [
-  { label: 'Criar conta de produtor', href: ORGANIZER_SIGNUP_URL },
+  { label: 'Falar no WhatsApp', href: SALES_WHATSAPP_URL },
   { label: 'Chamar no direct', href: INSTAGRAM_DIRECT_URL },
+  { label: 'Criar conta de produtor', href: ORGANIZER_SIGNUP_URL },
   { label: 'Contato', href: CONTACT_URL },
 ]
 
@@ -54,7 +56,7 @@ export function Footer() {
             <p className="font-[family-name:var(--font-archivo-black)] text-xl tracking-tight text-white">
               KIZUNO
             </p>
-            <p className="mt-2 text-sm text-gray-500">O laço entre quem faz a festa e quem vai. Feito em Pelotas/RS.</p>
+            <p className="mt-2 text-sm text-gray-500">Ingresso, bar e caixa para pub e casa com evento. Feito em Pelotas/RS.</p>
             <a
               href={INSTAGRAM_URL}
               aria-label="Instagram"

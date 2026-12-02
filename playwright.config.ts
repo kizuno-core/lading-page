@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 3100
+// PORT_E2E troca a porta quando a 3100 está ocupada por outro projeto.
+const PORT = Number(process.env.PORT_E2E ?? 3100)
 
 export default defineConfig({
   testDir: './e2e',

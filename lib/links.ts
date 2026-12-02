@@ -11,6 +11,14 @@ export const CONTACT_URL = `${WEB_APP_URL}/contact`
 export const INSTAGRAM_URL = 'https://www.instagram.com/kizunooficial'
 export const INSTAGRAM_DIRECT_URL = 'https://ig.me/m/kizunooficial'
 
+// WhatsApp comercial (Luísa): quem pede a conversa pelo site cai direto nela.
+const SALES_WHATSAPP = '5554996700304'
+export const SALES_WHATSAPP_URL = `https://wa.me/${SALES_WHATSAPP}`
+
+export function salesWhatsAppUrl(message: string) {
+  return `${SALES_WHATSAPP_URL}?text=${encodeURIComponent(message)}`
+}
+
 // Link para fora do site abre em outra aba; o resto navega na mesma.
 export function externalLinkProps(href: string) {
   return href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {}

@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import { Navbar } from '@/components/sections/Navbar'
 import { Footer } from '@/components/sections/Footer'
-import { OrganizerHero } from '@/components/organizer/OrganizerHero'
-import { Pain } from '@/components/organizer/Pain'
+import { ValueHero } from '@/components/organizer/ValueHero'
+import { NightToday } from '@/components/organizer/NightToday'
+import { Outcomes } from '@/components/organizer/Outcomes'
 import { NightVideo } from '@/components/organizer/NightVideo'
-import { Features } from '@/components/organizer/Features'
-import { ExampleResult } from '@/components/organizer/ExampleResult'
+import { NoChange } from '@/components/organizer/NoChange'
 import { GetStarted } from '@/components/organizer/GetStarted'
-import { INSTAGRAM_DIRECT_URL } from '@/lib/links'
+import { DemoForm } from '@/components/organizer/DemoForm'
+import { Faq } from '@/components/organizer/Faq'
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -20,16 +21,18 @@ export default function OrganizerPage() {
       <Navbar
         links={[
           { label: 'Como funciona', href: '#como-funciona' },
-          { label: 'Vai curtir a festa?', href: '/app' },
+          { label: 'Perguntas', href: '#perguntas' },
         ]}
-        action={{ label: 'Chamar no direct', href: INSTAGRAM_DIRECT_URL }}
+        action={{ label: 'Quero ver', href: '#contato' }}
       />
-      <OrganizerHero />
-      <Pain />
+      <ValueHero />
+      <NightToday />
+      <Outcomes />
       <NightVideo />
-      <Features />
-      <ExampleResult />
+      <NoChange />
       <GetStarted />
+      <DemoForm />
+      <Faq />
       <Footer />
     </main>
   )
